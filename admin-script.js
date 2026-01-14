@@ -1,6 +1,5 @@
 // API Base URL
-const API_BASE_URL = 'http://localhost:5000';
-
+const API_BASE_URL = 'https://sanjuu890.pythonanywhere.com';
 // Elements
 const loginScreen = document.getElementById('loginScreen');
 const dashboard = document.getElementById('dashboard');
