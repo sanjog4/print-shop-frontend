@@ -1,6 +1,5 @@
 // API Base URL - Change this when deploying
-const API_BASE_URL = 'http://localhost:5000';
-
+const API_BASE_URL = 'https://sanjuu890.pythonanywhere.com';
 // File input handling
 const fileInput = document.getElementById('fileInput');
 const fileName = document.getElementById('fileName');
