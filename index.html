@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Print Shop - Submit Order</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📄 Smart Print Shop</h1>
+            <p>Upload your document and get it printed</p>
+        </div>
+
+        <form id="orderForm" class="order-form">
+            <div class="form-group">
+                <label for="fileInput" class="file-label">
+                    <span class="file-icon">📎</span>
+                    <span id="fileName">Choose PDF File</span>
+                    <input type="file" id="fileInput" name="file" accept=".pdf" required>
+                </label>
+                <small class="help-text">Only PDF files are accepted (Max 50MB)</small>
+            </div>
+
+            <div class="form-group">
+                <label for="customerName">Your Name (Optional)</label>
+                <input type="text" id="customerName" name="customer_name" placeholder="Enter your name">
+            </div>
+
+            <div class="form-group">
+                <label>Color Mode</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="color_mode" value="bw" checked>
+                        <span>⚫ Black & White</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="color_mode" value="color">
+                        <span>🎨 Color</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Print Sides</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="sides" value="single" checked>
+                        <span>📄 Single Side</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="sides" value="double">
+                        <span>📑 Double Side</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="copies">Number of Copies</label>
+                <input type="number" id="copies" name="copies" min="1" max="100" value="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="paperType">Paper Type</label>
+                <select id="paperType" name="paper_type" required>
+                    <option value="a4">A4 (Standard)</option>
+                    <option value="a3">A3 (Large)</option>
+                    <option value="letter">Letter</option>
+                    <option value="legal">Legal</option>
+                </select>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span>Submit Order</span>
+            </button>
+        </form>
+
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="spinner"></div>
+            <p>Uploading your order...</p>
+        </div>
+    </div>
+
+    <!-- Serial Number Modal -->
+    <div id="serialModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="success-icon">✅</div>
+            <h2>Order Submitted Successfully!</h2>
+            <p class="modal-text">Your order has been received. Please note your serial number:</p>
+            <div class="serial-number" id="serialNumber">-</div>
+            <p class="modal-info">Show this number to collect your prints</p>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
